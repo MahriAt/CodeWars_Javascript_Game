@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Vanilla Javascript Game</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <div id="gameContainer">
+            <canvas id="gameCanvas"></canvas>
+
+            <!--HUD-->
+            <div id="hud">
+                <!--Timer-->
+                <div id="timer">0:00</div>
+                <div id="healthBarContainer">
+                    <div id="healthBarFill"></div>
+                </div>
+            </div>
+
+            <!--Main menu-->
+            <div id="mainMenu" class="ui_panel">
+                <h1>Game Starter Kit</h1>
+                <button id="playBtn">Play</button>
+                <div style="margin-top: 20px; font-size: 12px;">
+                    <div>WASD - Move</div>
+                    <div>ESC - Pause</div>
+                </div>
+            </div>
+            <!--Pause Menu-->
+            <div id="pauseMenu" class="ui_panel">
+                <h2>PAUSED</h2>
+                <button id="resumeBtn">RESUME</button>
+                <button id="restartBtn">RESTART</button>
+                <button id="quitBtn">QUIT TO MENU</button>
+                
+            </div>
+            <!--Loading screen-->
+            <div id="loadingScreen" class="ui_panel active">
+                <h2>Loading...</h2>
+                <p>Sharpening the pixels</p>
+            </div>
+
+            <!--Game Over Screen-->
+            <div id="gameOverMenu" class="ui_panel">
+                <h1>Game Over</h1>
+                <button id="playAgainBtn">Play Again</button>
+                <button id="quitFromGameOverBtn">Main Menu</button>
+                
+            </div>
+
+            <!--Next level-->
+            <div id="nextLevel" class="ui_panel">
+                <h1>Congradulations!</h1>
+                <h2>Go to the next level!</h2>
+                <button id="tryAgainBtn">Try Again</button>
+                <button id="nextLevelBtn">Next</button>
+            </div>
+
+            <!--Put tower-->
+            <div id="towersContainer" class="ui_tower">
+                <h1>Choose your towers</h1>
+                <div id="towers"></div>
+                <button id="startBtn"> Start </button>
+            </div>
+        </div>
+
+
+        <script type="module" src="js/main.js"></script>
+    </body>
+</html>
