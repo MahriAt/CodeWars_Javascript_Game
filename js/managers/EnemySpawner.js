@@ -37,7 +37,7 @@ export class EnemySpawner{
     }
     spawnWave(waveConfig){
         //choose random enemy type 
-        this.enemyType = this.enemyTypes[Math.floor(Math.random() * this.enemyTypes.length)];
+        this.enemyType = waveConfig.type ?? "sqlInjector";
         this.enemiesToSpawn = waveConfig.count;
         this.enemiesSpawned = 0;
         this.spawnInterval = waveConfig.interval ?? 1;

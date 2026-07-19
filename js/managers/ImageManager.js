@@ -31,7 +31,7 @@ export class ImageManager{
     }
     async loadAll(){
         const imageEntries = [
-            ...Object.values(enemyData).map(e => ({name: e.image, path: `./images/${e.image}.png`})),
+            ...Object.values(enemyData).map(e => ({name: e.image, path: `./images/Enemies/${e.image}.png`})),
             {name: playerData.image, path: `./images/${playerData.image}.png`},
         ];
         await Promise.all(imageEntries.map(({name, path}) => this.load(name, path)));

@@ -34,6 +34,9 @@ export const EVENTS = {
     ENEMY_DAMAGED: 'enemy:damaged',
     ENEMY_DIED: 'enemy:died',
 
+    SPEEDUP_ON: 'speedUp:on',
+    SPEEDUP_OFF: 'speedUp:off',
+
 }
 
 export const COLS = GAME_WIDTH / GRID_SIZE;   

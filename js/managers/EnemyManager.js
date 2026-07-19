@@ -26,7 +26,7 @@ export class EnemyManager{
             console.warn(`Unknown enemy type: ${type}`);
             return null;
         }
-
+        console.log(type);
         const enemy = pool.get();
         const start = this.path[0];
         enemy.spawn(start.x, start.y)

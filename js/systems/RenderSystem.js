@@ -68,8 +68,8 @@ export class RenderSystem {
             const sx = frameIndex * config.frameWidth;
             const sy = 0;
 
-            const drawWidth = config.frameWidth * 3;
-            const drawHeight = config.frameHeight * 3;
+            const drawWidth = config.frameWidth * 1.5;
+            const drawHeight = config.frameHeight * 1.5;
 
             /*this.ctx.drawImage(
                 image,
@@ -294,7 +294,7 @@ export class RenderSystem {
         //console.log("rendering projectiles, count:", projectiles.length);
         for (const p of projectiles) {
             //console.log("drawing at", p.x, p.y, "frame:", p.currentFrame);
-            const image = this.imageManager.get("weapon_attack");
+            const image = this.imageManager.get(p.spriteConfig.sheet);
             
             const sx = p.currentFrame * p.spriteConfig.frameWidth;
             const sy = 0;
@@ -302,7 +302,7 @@ export class RenderSystem {
             this.ctx.save();
             this.ctx.translate(p.x, p.y);
             this.ctx.rotate(p.angle); // face direction of travel
-            const drawSize = 48;
+            const drawSize = 24;
 
             this.ctx.drawImage(
                 image,

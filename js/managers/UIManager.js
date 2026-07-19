@@ -1,5 +1,6 @@
 import { EVENTS } from "../core/constants.js";
 import { tower } from "../data/towerData.js";
+import { System } from "../data/systemData.js";
 
 
 export class UIManager{
@@ -16,6 +17,7 @@ export class UIManager{
         this.nextLevelEl = document.getElementById('nextLevel');
         this.towersContainerEL = document.getElementById('towersContainer');
         this.towersEl = document.getElementById('towers');
+        this.SpeedUpEl = document.getElementById('SpeedUp');
 
 
         this.mainMenuEl = document.getElementById('mainMenu');
@@ -30,6 +32,12 @@ export class UIManager{
         this.nextLevelBtnEl = document.getElementById('nextLevelBtn');
         this.tryAgainBtnEl = document.getElementById('tryAgainBtn');
         this.restartBtnEl = document.getElementById('restartBtn');
+        this.NormalSpeedBtnEl = document.getElementById("NormalSpeedBtn");
+        this.FastSpeedBtnEl = document.getElementById("FastSpeedBtn");
+
+        //SystemStats
+        this.SystemStatsEl = document.getElementById('SystemStats');
+
 
         this.setupEventListener();
     }
@@ -43,6 +51,8 @@ export class UIManager{
         this.nextLevelBtnEl.addEventListener('click', () => this.events.emit(EVENTS.GAME_NEXT_LEVEL));
         this.tryAgainBtnEl.addEventListener('click', () => this.events.emit(EVENTS.GAME_CHOOSE_TOWER));
         this.restartBtnEl.addEventListener('click', () => this.events.emit(EVENTS.GAME_CHOOSE_TOWER));
+        this.NormalSpeedBtnEl.addEventListener('click', () => this.events.emit(EVENTS.SPEEDUP_OFF));
+        this.FastSpeedBtnEl.addEventListener('click', () => this.events.emit(EVENTS.SPEEDUP_ON));
         
         [this.playBtnEl, this.resumeBtnEl, this.quitBtnEl, this.playAgainBtnEl, this.quitFromGameOverBtnEL, this.tryAgainBtnEl].forEach(btn => {
             btn?.addEventListener('mouseenter' , () => this.events.emit(EVENTS.SOUND, 'button_hover'));
@@ -64,6 +74,7 @@ export class UIManager{
     showHUD(){
         
         if(this.hudEl) this.hudEl.style.display = 'block';
+        if(this.SpeedUpEl) this.SpeedUpEl.style.display = 'flex';
     }
     hideHUD(){
         
@@ -79,6 +90,33 @@ export class UIManager{
         if(!this.healthBarFillEl) return;
         const pct = Math.max(0, health/maxHealth);
         this.healthBarFillEl.style.setProperty('--health-pct', pct);
+    }
+    renderStats() {
+        this.SystemStatsEl.innerHTML = System.map(stat => `
+            <div class="stat-row">
+            <span class="stat-label">${stat.label}:</span>
+            <span class="stat-value" id="${stat.key}Value">${stat.value}  </span>
+            </div>
+        `).join('');
+    }
+    updateStats(values){
+        System.forEach((stat, i) => {
+            const el = document.getElementById(`${stat.key}Value`);
+            if(!el) return;
+
+            const value = values[i];
+            el.textContent = value;
+
+            const percent = (value / stat.max) * 100;
+            el.classList.remove('medium', 'low');
+            if (percent <= 25) {
+                el.classList.add('low');
+            } else if (percent <= 50) {
+                el.classList.add('medium');
+            }
+            
+        });
+        // else stays default green
     }
     renderTowerCards(){
         this.towersEl.innerHTML = "";

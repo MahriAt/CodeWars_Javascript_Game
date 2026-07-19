@@ -22,7 +22,8 @@ export class Game{
         this.canvas = document.getElementById("gameCanvas");
         this.events = new EventEmitter();
         
-
+        this.gold = 100;
+        this.speedUp = false;
 
         this.imageManager = new ImageManager();
         this.levelManager = new LevelManager(1);
@@ -69,7 +70,16 @@ export class Game{
             this.imageManager.load('castle', './images/castle.png'),
             this.imageManager.load('firewall', './images/firewall.png'),
             this.imageManager.load('WAF', './images/WAF.png'),
+            this.imageManager.load('RateLimiter', './images/RateLimiter.png'),
+            this.imageManager.load('LoadBalancer', './images/LoadBalancer.png'),
+            this.imageManager.load('Cache', './images/Cache.png'),
+            this.imageManager.load('Queue', './images/Queue.png'),
+            this.imageManager.load('CircuitBreaker', './images/CircuitBreaker.png'),
             this.imageManager.load("weapon_attack", "./images/weapon_attack.png"),
+            this.imageManager.load("weaponA", './images/weaponA.png'),
+            this.imageManager.load("weaponB", './images/weaponB.png'),
+            this.imageManager.load("weaponC", './images/weaponC.png'),
+
         ]);
 
         //Sound Events
@@ -83,12 +93,14 @@ export class Game{
         this.events.on(EVENTS.GAME_RESUME, () => this.resume());
         this.events.on(EVENTS.GAME_RETURN_TO_MENU, () => this.returnToMenu());
         this.events.on(EVENTS.GAME_NEXT_LEVEL, () => this.nextlevel());
+        this.events.on(EVENTS.SPEEDUP_ON, () => this.speedUp = true);
+        this.events.on(EVENTS.SPEEDUP_OFF, () => this.speedUp = false);
         
 
         //Castle related events
         this.events.on(EVENTS.CASTLE_DAMAGED, (health, maxHealth) =>{
             this.events.emit(EVENTS.SOUND, 'player_hurt');
-            this.uiManager.updateHealthBar(health, maxHealth);
+            this.uiManager.updateStats(this.castle.getSystem());
         })
         this.events.on(EVENTS.CASTLE_DESTROYED, () => {
             this.events.emit(EVENTS.SOUND, 'game_over');
@@ -104,6 +116,7 @@ export class Game{
         this.resizeCanvas();
         window.addEventListener('resize', ()=> this.resizeCanvas());
         this.setupInput();
+        this.uiManager.renderStats();
 
         //start game loop
         this.lastTime = performance.now();
@@ -111,7 +124,9 @@ export class Game{
 
     }
      gameLoop(timestamp){
-        const dt = Math.min((timestamp - this.lastTime)/1000, 0.1);
+        let dt;
+        if(this.speedUp)  dt = Math.min((timestamp - this.lastTime)/1000, 0.1)*2;
+        else  dt = Math.min((timestamp - this.lastTime)/1000, 0.1);
         this.lastTime = timestamp;
 
         if(this.state === GAME_STATES.PLAYING){

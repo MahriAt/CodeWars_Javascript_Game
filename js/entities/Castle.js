@@ -13,11 +13,19 @@ export class Castle {
 
         this.maxHealth = maxHealth;
         this.health = maxHealth;
+        this.cpu =  100;
+        this.memory =  100;
+        this.database =  100;
+        this.network =  100;
+        this.appHealth =  100;
+        this.errorRate = 0;
     }
     takeDamage(amount) {
-        this.health -= amount;
-        console.log(this.health);
+        this.cpu -= amount;
+        this.errorRate ++;;
+        
         if (this.health < 0) this.health = 0;
+        
         return true;
     }
 
@@ -31,5 +39,9 @@ export class Castle {
     }
     reset(){
         this.health = this.maxHealth;
+        this.cpu =  100;
+    }
+    getSystem(){
+        return [this.cpu, this.memory, this.database, this.network, this.appHealth, this.errorRate];
     }
 }

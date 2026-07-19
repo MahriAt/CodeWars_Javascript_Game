@@ -33,9 +33,10 @@ export class Enemy{
         this.invicible = false;
         this.invincibilityTimer = 0;
     }
-    spawn(x, y){
+    spawn(x, y, type){
         this.x = x;
         this.y = y;
+        this.type = type;
         this.waypointIndex = 0;
         this.maxHealth = this.data.health;
         this.health = this.data.health;

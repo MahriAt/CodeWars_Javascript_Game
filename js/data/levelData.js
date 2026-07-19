@@ -9,9 +9,9 @@ export const LEVEL = {
             { col: 31, row: 3 },
         ],
         waves: [
-            { count: 5, interval: 1 },
-            { count: 6, interval: 0.8 },
-            { count: 5,  interval: 2 },
+            { type: "ddosBot", count: 20, interval: 1 },
+            { type: "sqlInjector", count: 3, interval: 0.8 },
+            { type: "ddosBot", count: 5, interval: 2 },
         ],
     },
 
@@ -29,9 +29,9 @@ export const LEVEL = {
             { col: 31, row: 8 },
         ],
         waves: [
-            { count: 10, interval: 0.9 },
-            { count: 20, interval: 0.7 },
-            { count: 8,  interval: 1.5 },
+            { type: "ddosBot", count: 10, interval: 0.9 },
+            { type: "trafficSpike", count: 20, interval: 0.7 },
+            { type: "sqlInjector", count: 8, interval: 1.5 },
         ],
     },
     3: {
@@ -46,9 +46,9 @@ export const LEVEL = {
             { col: 31, row: 10 },
         ],
         waves: [
-            { count: 15, interval: 0.9 },
-            { count: 20, interval: 0.7 },
-            { count: 8,  interval: 1.5 },
+            { type: "ddosBot", count: 15, interval: 0.9 },
+            { type: "bruteForcer", count: 20, interval: 0.7 },
+            { type: "memoryLeaker", count: 8, interval: 1.5 },
         ],
 
     },
@@ -62,9 +62,9 @@ export const LEVEL = {
             { col: 31, row: 2 },
         ],
         waves: [
-            { count: 20, interval: 0.9 },
-            { count: 20, interval: 0.7 },
-            { count: 8,  interval: 1.5 },
+            { type: "ddosBot", count: 20, interval: 0.9 },
+            { type: "raceConditionBug", count: 20, interval: 0.7 },
+            { type: "sqlInjector", count: 8, interval: 1.5 },
         ],
     },
 }

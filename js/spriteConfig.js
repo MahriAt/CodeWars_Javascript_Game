@@ -22,5 +22,47 @@ export const enemySpriteConfig = {
       attack: { start: 17, frameCount:  6},
       
     }
+  },
+  ddosBotEnemy: {
+    frameWidth: 150,
+    frameHeight: 150,
+    animations: {
+      walk: {start: 0, frameCount: 8},
+    }
+  },
+  sqlInjectorEnemy: {
+    frameWidth: 150,
+    frameHeight: 150,
+    animations: {
+      walk: {start: 0, frameCount: 8},
+    }
+  },
+  trafficSpikeEnemy: {
+    frameWidth: 150,
+    frameHeight: 150,
+    animations: {
+      walk: {start: 0, frameCount: 8},
+    }
+  },
+  memoryLeakerEnemy: {
+    frameWidth: 150,
+    frameHeight: 150,
+    animations: {
+      walk: {start: 0, frameCount: 4},
+    }
+  },
+  raceConditionEnemy: {
+    frameWidth: 87,
+    frameHeight: 87,
+    animations: {
+      walk: {start: 0, frameCount: 11},
+    }
+  },
+  bruteForcerEnemy: {
+    frameWidth: 146,
+    frameHeight: 146,
+    animations: {
+      walk: {start: 0, frameCount: 6},
+    }
   }
 };

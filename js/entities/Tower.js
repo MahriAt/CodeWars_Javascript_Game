@@ -75,12 +75,16 @@ export class Tower {
     shoot(target) {
         // simplest version: instant damage, no projectile yet
         if (!target.active) return;
+
+        const multiplier = this.data.effectiveness?.[target.type] ?? 1.0;
+        const finalDamage = this.damage * multiplier;
+
         target.takeDamage(this.damage);
         console.log(`Tower hit enemy for ${this.damage}`);
         this.projectileManager.spawn(
             this.x, this.y,
             target,
-            this.damage,
+            finalDamage,
             this.data.attackAnim, // { sheet, frameWidth, frameHeight, frameCount }
             this.data.projectileSpeed ?? 100
         );
