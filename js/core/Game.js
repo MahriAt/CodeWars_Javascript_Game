@@ -16,13 +16,14 @@ import { Castle } from "../entities/Castle.js";
 import { TowerManager } from "../managers/TowerManager.js";
 import { ProjectileManager } from "../managers/ProjectileManager.js";
 import { WaveManager } from "../managers/WaveManager.js";
+import { Player } from "../entities/Player.js";
 
 export class Game{
     constructor(){
         this.canvas = document.getElementById("gameCanvas");
         this.events = new EventEmitter();
         
-        this.gold = 100;
+        
         this.speedUp = false;
 
         this.imageManager = new ImageManager();
@@ -45,8 +46,9 @@ export class Game{
         this.enemySpawner = new EnemySpawner(this.enemyManager, this.pixelPath);
         this.projectileManager = new ProjectileManager();
         this.towerManager = new TowerManager(this.gameMap, this.projectileManager);
+        this.player = new Player(this.uiManager);
 
-        this.renderSystem = new RenderSystem(this.canvas, this.imageManager, this.towerManager, this.dragDropManager, this.projectileManager);
+        this.renderSystem = new RenderSystem(this.canvas, this.imageManager, this.towerManager, this.dragDropManager, this.projectileManager, this.player);
         this.collisionSystem = new CollisionSystem();
         this.collisionManager = new CollisionManager(this.collisionSystem, this.events);
         this.waveManager = new WaveManager(this.enemySpawner, LEVEL[1].waves);
@@ -58,6 +60,8 @@ export class Game{
         this.lastTime = 0;
         this.time = 0;
         this.state = GAME_STATES.MENU;
+
+        
 
         this.init();
     }
@@ -79,6 +83,7 @@ export class Game{
             this.imageManager.load("weaponA", './images/weaponA.png'),
             this.imageManager.load("weaponB", './images/weaponB.png'),
             this.imageManager.load("weaponC", './images/weaponC.png'),
+            this.imageManager.load("coin", './images/coin.png'),
 
         ]);
 
@@ -95,6 +100,7 @@ export class Game{
         this.events.on(EVENTS.GAME_NEXT_LEVEL, () => this.nextlevel());
         this.events.on(EVENTS.SPEEDUP_ON, () => this.speedUp = true);
         this.events.on(EVENTS.SPEEDUP_OFF, () => this.speedUp = false);
+        this.events.on(EVENTS.GAME_LEVEL_PREVIEW, () => this.levelPreview());
         
 
         //Castle related events
@@ -180,7 +186,7 @@ export class Game{
                 this.state = GAME_STATES.NEXT_LEVEL;
                 this.uiManager.showPanel('nextLevel');
             }
-            
+            //updateStats
         });
         //when released the key
         window.addEventListener('keyup', (e) => {
@@ -198,16 +204,30 @@ export class Game{
 
     }
 
-    chooseTower(){
-        this.uiManager.hideAllPanels();
-        this.uiManager.showTowers();
-        this.uiManager.renderTowerCards();
-
-
+    levelPreview(){
         this.castle.reset();
         this.enemyManager.reset();
         this.enemySpawner.reset();
         this.towerManager.reset();
+
+
+        this.uiManager.hideAllPanels();
+        this.uiManager.renderLevelPreview(this.levelManager.getEnemyWave(), this.castle.getSystem(), this.levelManager.getCurrentLevel());
+        this.uiManager.showPanel('levelPreview');
+
+
+
+        
+        this.state = GAME_STATES.GAME_PREVIEW;
+    }
+
+    chooseTower(){
+        this.uiManager.hideAllPanels();
+        this.uiManager.showTowers();
+        this.player.displayGold();
+        this.uiManager.renderTowerCards(this.levelManager.getCurrentLevel());
+         this.uiManager.updateStats(this.castle.getSystem());
+
         this.state = GAME_STATES.GAME_TOWERS;
         
     }
@@ -262,9 +282,14 @@ export class Game{
         
     }
     nextlevel(){
-        
+        const newLevel = this.levelManager.goToNextLevel();
+        if(newLevel === null){
+            this.gameOver();
+        }else{
         this.uiManager.hideAllPanels();
-        this.gameMap = this.gameMap.updateLevelData(this.levelManager.goToNextLevel());
+        
+        this.gameMap = this.gameMap.updateLevelData(newLevel);
+        
         this.pixelPath = this.buildPixelPath(this.gameMap, this.gameMap.path);
         this.castlePos = this.getCastlePosition(this.pixelPath);
         this.castle = this.castle.updateCastlePos(this.castlePos.x, this.castlePos.y);
@@ -277,7 +302,8 @@ export class Game{
         this.enemySpawner.reset();
         console.log(this.levelManager.getCurrentLevel());
         this.waveManager.updateWaves(LEVEL[this.levelManager.getCurrentLevel()].waves);
-        this.chooseTower();
+        this.player.getCoins(this.levelManager.getBonusGold());
+        this.levelPreview(); }
     }
     checkWinCondition() {
         const allWavesSpawned = this.waveManager.allWavesSpawned();

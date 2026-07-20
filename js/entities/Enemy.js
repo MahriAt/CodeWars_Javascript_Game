@@ -25,6 +25,7 @@ export class Enemy{
         this.health = this.maxHealth;
         this.speed = data.speed;
         this.damage = data.damage;
+        this.damageType = data.damageType;
         this.collisionRadius = data.collisionRadius;
         this.active = false;
         this.facingLeft = false;

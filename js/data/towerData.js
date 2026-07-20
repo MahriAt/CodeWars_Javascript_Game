@@ -10,6 +10,7 @@ export const tower = {
         description: "Temel saldırıları engeller. Düşük maliyet, erken oyun savunması.",
         image: "firewall",
         projectileSpeed: 300,
+        unlockLevel: 1,
         attackAnim: {
             sheet: "weaponC",   // separate sheet key for ImageManager
             frameWidth: 8,
@@ -33,6 +34,7 @@ export const tower = {
         description: "SQL Injection ve Web saldırılarına karşı güçlü. Orta maliyet.",
         image: "WAF",
         projectileSpeed: 320,
+        unlockLevel: 1,
         attackAnim: {
             sheet: "weaponA",   // separate sheet key for ImageManager
             frameWidth: 12,
@@ -55,6 +57,7 @@ export const tower = {
         description: "DDoS ve bot saldırılarında güçlü. Çok hızlı saldırılarda kritik.",
         image: "RateLimiter",
         projectileSpeed: 350,
+        unlockLevel: 2,
         attackAnim: {
             sheet: "weaponB",   // separate sheet key for ImageManager
             frameWidth: 10,
@@ -78,6 +81,7 @@ export const tower = {
         description: "Trafiği dağıtır. Doğrudan yüksek hasar vermez, sistem kapasitesini artırır.",
         image: "LoadBalancer",
         projectileSpeed: 300,
+        unlockLevel: 2,
         attackAnim: {
             sheet: "weapon_attack",   // separate sheet key for ImageManager
             frameWidth: 256,
@@ -105,6 +109,7 @@ export const tower = {
         description: "Tekrarlanan trafik yükünü azaltır. Bazı düşmanları yavaşlatır.",
         projectileSpeed: 280,
         image: "Cache",
+        unlockLevel: 3,
         attackAnim: {
             sheet: "weapon_attack",   // separate sheet key for ImageManager
             frameWidth: 256,
@@ -128,6 +133,7 @@ export const tower = {
         description: "Burst trafiği düzenler. Event yoğunluğunu kontrol eder.",
         image: "Queue",
         projectileSpeed: 300,
+        unlockLevel: 3,
         attackAnim: {
             sheet: "weapon_attack",   // separate sheet key for ImageManager
             frameWidth: 256,
@@ -149,6 +155,7 @@ export const tower = {
         description: "Fast attack speed, low damage. Good early game.",
         image: "CircuitBreaker",
         projectileSpeed: 260,
+        unlockLevel: 3,
         attackAnim: {
             sheet: "weapon_attack",   // separate sheet key for ImageManager
             frameWidth: 256,

@@ -4,6 +4,7 @@ import { LEVEL } from "../data/levelData.js";
 export class LevelManager {
     constructor(level){
         this.level = level;
+        this.bonusGold = 100;
         
     }
     createEmptyGrid(cols, rows, fillValue = TILE.GRASS) {
@@ -36,11 +37,22 @@ export class LevelManager {
 
     goToNextLevel(){
         this.level++;
+        if (!LEVEL[this.level]) {
+            // no more levels defined — this was the last one
+            return null;
+        }
+
         const newLevel = this.createMap();
         return newLevel;
     }
     getCurrentLevel(){
         return this.level;
+    }
+    getBonusGold(){
+        return this.bonusGold;
+    }
+    getEnemyWave(){
+        return LEVEL[this.level].waves;
     }
     
 }

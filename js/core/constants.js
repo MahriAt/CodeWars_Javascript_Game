@@ -12,6 +12,7 @@ export const GAME_STATES = {
     GAME_OVER: 'gameOvere',
     NEXT_LEVEL: 'nextLevel',
     GAME_TOWERS: 'chooseTover',
+    GAME_PREVIEW: 'levelpreview',
 }
 
 export const ENEMY_SPAWN_MARGIN = 100;
@@ -27,6 +28,7 @@ export const EVENTS = {
     GAME_RETURN_TO_MENU: 'game:returnToMenu',
     GAME_NEXT_LEVEL: 'game:nextlevel',
     GAME_CHOOSE_TOWER: 'game:chooseTower',
+    GAME_LEVEL_PREVIEW: 'game:levelpreview',
     //player
     CASTLE_DAMAGED: 'castle:damaged',
     CASTLE_DESTROYED: 'castle:destroyed',

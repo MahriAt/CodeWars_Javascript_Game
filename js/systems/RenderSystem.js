@@ -5,7 +5,7 @@ import { getTileSourceRect } from "../tilesetConfig.js";
 import { tower } from "../data/towerData.js";
 
 export class RenderSystem {
-    constructor(canvas, imageManager, towerManager, dragDropManager, projectileManager){
+    constructor(canvas, imageManager, towerManager, dragDropManager, projectileManager, player){
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
         this.ctx.imageSmoothingEnabled = false;
@@ -13,6 +13,7 @@ export class RenderSystem {
         this.towerManager = towerManager;
         this.dragDropManager = dragDropManager;
         this.projectileManager = projectileManager;
+        this.player = player;
     }
     render(castle, map, state, enemies = []){
         if(state === GAME_STATES.MENU){
@@ -203,6 +204,7 @@ export class RenderSystem {
     }
 
     DragAndDropTower(map){
+        
         this.canvas.addEventListener("dragover", (e) => {
             e.preventDefault(); // required to allow dropping
             e.dataTransfer.dropEffect = "copy";
@@ -232,9 +234,12 @@ export class RenderSystem {
             const x = (e.clientX - rect.left) * scaleX;
             const y = (e.clientY - rect.top) * scaleY;
             const { col, row } = map.worldToGrid(x, y);
+            
+            this.gold = this.player.gold;
 
-            if (map.isBuildable(col, row)) {
+            if (map.isBuildable(col, row) && this.gold >= tower[towerType].price) {
                 this.towerManager.placeTower(towerType, col, row);
+                this.player.buyTowers(tower[towerType].price)
                 console.log('you placed tower!');
             } else {
                 console.log("Can't place tower here or not enough gold");

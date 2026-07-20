@@ -14,7 +14,7 @@ export class CollisionManager{
             if(!enemy.active) continue;
             if(this.collisionSystem.checkCircleCircle(castle, enemy)){
                 enemy.active = false;
-                const damageApplied = castle.takeDamage(enemy.damage);
+                const damageApplied = castle.takeDamage(enemy.damage, enemy.damageType);
 
                 if(damageApplied){
                     this.events.emit(EVENTS.CASTLE_DAMAGED, castle.health, castle.maxHealth);

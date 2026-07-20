@@ -180,9 +180,9 @@ button:hover{
 .ui_tower{
     display: none;
     position: absolute;
-    top: 70%;
+    top: 68%;
     width: 100%;
-    height: 30%;
+    height: 32%;
     align-content: flex-start;
     flex-direction: column;
     overflow: auto;
@@ -196,6 +196,18 @@ button:hover{
 }
 .ui_tower h1{
     font-size: 20px;
+}
+#coins{
+    display: flex;
+    flex-direction: row;
+    width: 30%;
+    border: 3px solid #eee;
+    border-radius: 25px;
+    justify-content: space-between;
+    padding: 5px;
+}
+#coins p {
+    font-size: 25px;
 }
 #towers {
     display: flex;
@@ -217,6 +229,42 @@ button:hover{
     color: white;
     align-items: center;
 }
+.tower-card strong{
+    height: 45px;
+}
+.price-tag{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+#price-coin{
+    margin: 5px;
+    width: 15px;
+    height: 15px;
+    image-rendering: pixelated;
+}
+
+.tower-card.locked{
+    pointer-events: none;
+}
+
+.locked-image{
+    background-color: rgba(63, 63, 63, 0.853);
+    position: absolute;
+    border-radius: 8px;
+    width: 100px;
+    height: 160px;
+    margin: 0;
+    z-index: 5;
+    color: rgb(0, 0, 0);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
 
 .tower-card:hover {
     border-color: #ffd700;
@@ -236,4 +284,31 @@ button:hover{
     display: flex;
     flex-direction: column;
     font-size: 13px;
+}
+
+#PreviewContainer{
+    display: flex;
+    text-align: left;
+    justify-content: center;
+}
+#upcomingEnemies{
+    width: 50%;
+    border-right: 3px solid #ccc;
+    margin-right: 25px;
+}
+#systemProperties{
+    width: 50%;
+}
+#systemProperties img{
+    width: 100px;
+}
+#TowerContainer{
+    display: flex;
+    flex-direction: row;
+    text-align: left;
+    
+    align-items: center;
+}
+#TowerInfoLeft{
+    width: 50%;
 }

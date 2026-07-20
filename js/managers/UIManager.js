@@ -18,6 +18,10 @@ export class UIManager{
         this.towersContainerEL = document.getElementById('towersContainer');
         this.towersEl = document.getElementById('towers');
         this.SpeedUpEl = document.getElementById('SpeedUp');
+        this.levelPreviewEl = document.getElementById('LevelPreview');
+        this.TowerPreviewEl = document.getElementById('TowerPreview');
+
+        this.coinsEl = document.getElementById('coinsNumber');
 
 
         this.mainMenuEl = document.getElementById('mainMenu');
@@ -34,6 +38,8 @@ export class UIManager{
         this.restartBtnEl = document.getElementById('restartBtn');
         this.NormalSpeedBtnEl = document.getElementById("NormalSpeedBtn");
         this.FastSpeedBtnEl = document.getElementById("FastSpeedBtn");
+        this.continueBtnEl = document.getElementById("continueBtn");
+        this.backBtnEl = document.getElementById("backBtn");
 
         //SystemStats
         this.SystemStatsEl = document.getElementById('SystemStats');
@@ -42,7 +48,7 @@ export class UIManager{
         this.setupEventListener();
     }
     setupEventListener(){
-        this.playBtnEl?.addEventListener('click', () => this.events.emit(EVENTS.GAME_CHOOSE_TOWER));
+        this.playBtnEl?.addEventListener('click', () => this.events.emit(EVENTS.GAME_LEVEL_PREVIEW));
         this.startBtnEl.addEventListener('click', () => this.events.emit(EVENTS.GAME_START));
         this.resumeBtnEl?.addEventListener('click', () => this.events.emit(EVENTS.GAME_RESUME));
         this.quitBtnEl?.addEventListener('click', () => this.events.emit(EVENTS.GAME_RETURN_TO_MENU));
@@ -53,14 +59,17 @@ export class UIManager{
         this.restartBtnEl.addEventListener('click', () => this.events.emit(EVENTS.GAME_CHOOSE_TOWER));
         this.NormalSpeedBtnEl.addEventListener('click', () => this.events.emit(EVENTS.SPEEDUP_OFF));
         this.FastSpeedBtnEl.addEventListener('click', () => this.events.emit(EVENTS.SPEEDUP_ON));
+        this.continueBtnEl.addEventListener('click', () => this.events.emit(EVENTS.GAME_CHOOSE_TOWER));
+        this.backBtnEl.addEventListener('click', () => this.events.emit(EVENTS.GAME_CHOOSE_TOWER));
         
-        [this.playBtnEl, this.resumeBtnEl, this.quitBtnEl, this.playAgainBtnEl, this.quitFromGameOverBtnEL, this.tryAgainBtnEl].forEach(btn => {
+        [this.playBtnEl, this.resumeBtnEl, this.quitBtnEl, this.playAgainBtnEl, this.quitFromGameOverBtnEL, this.tryAgainBtnEl, this.continueBtnEl].forEach(btn => {
             btn?.addEventListener('mouseenter' , () => this.events.emit(EVENTS.SOUND, 'button_hover'));
         })
     }
     hideAllPanels(){
-        [this.mainMenuEl, this.pauseMenuEl, this.loadingScreenEl, this.gameOverMenuEl, this.nextLevelEl].forEach(p => p?.classList.remove('active'));
+        [this.mainMenuEl, this.pauseMenuEl, this.loadingScreenEl, this.gameOverMenuEl, this.nextLevelEl, this.levelPreviewEl, this.TowerPreviewEl].forEach(p => p?.classList.remove('active'));
         this.towersContainerEL.style.display = 'none';
+        this.SpeedUpEl.style.display = 'none';
     }
     showPanel(panelId){
         this.hideAllPanels();
@@ -79,6 +88,12 @@ export class UIManager{
     hideHUD(){
         
         if(this.hudEl) this.hudEl.style.display = 'none';
+    }
+    updateCoins(gold){
+        this.coinsEl.innerHTML = "";
+        const Coins = document.createElement("p");
+        Coins.textContent = gold;
+        this.coinsEl.appendChild(Coins);
     }
     updateTimer(time){
         if(!this.timerEl) return;
@@ -118,7 +133,7 @@ export class UIManager{
         });
         // else stays default green
     }
-    renderTowerCards(){
+    renderTowerCards(currentLevel){
         this.towersEl.innerHTML = "";
 
         for (const type in tower) {
@@ -126,15 +141,52 @@ export class UIManager{
         const card = document.createElement("div");
         card.className = "tower-card";
         card.dataset.type = type;
-
-        card.innerHTML = `
-            <img src="images/${data.image}.png" alt="${data.name}" draggable="false">
-            <div class="info">
-            <strong>${data.name}</strong>
-            
-            </div>
-        `;
+        
+        if(data.unlockLevel > currentLevel){
+            card.classList.add('locked');
+            card.innerHTML = `
+                <div class = "locked-image"><img src="images/locked.png" alt="locked"><p>Locked</p></div>
+                <img src="images/${data.image}.png" alt="${data.name}" draggable="false">
+                <div class="info">
+                <strong>${data.name}</strong>
+                <div class = "price-tag"><img src="images/coin.png" alt="coin" id = "price-coin"><p>${data.price}</p></div>
+                </div>
+            `;
+        }   
+        else{
+            card.innerHTML = `
+                <img src="images/${data.image}.png" alt="${data.name}" draggable="false">
+                <div class="info">
+                <strong>${data.name}</strong>
+                <div class = "price-tag"><img src="images/coin.png" alt="coin" id = "price-coin"><p>${data.price}</p></div>
+                </div>
+            `;
+        }
         card.draggable = true;
+        card.addEventListener('click', () => {
+            this.showPanel('TowerPreview');
+            this.TowerContainer = document.getElementById('TowerContainer');
+            this.TowerContainer.innerHTML = `
+                <div id = "TowerInfoLeft">
+                    <img src="images/${data.image}.png" alt="${data.name}">
+                </div>
+                <div id = "TowerInfoRight">
+                    <h2>${data.name}</h2>
+                    <p>${data.description}</p>
+                    
+                    <ul>
+                        <li>Damage: ${data.damage}</li>
+                        <li>Range: ${data.range}</li>
+                        <li>Fire Rate: ${data.fireRate}</li>
+                    </ul>
+                    <div class="price-tag">
+                        <img src="images/coin.png" alt="coin">
+                        <p>${data.price}</p>
+                    </div>
+                </div>
+            `;
+
+        })
         card.addEventListener("dragstart", (e) => {
             e.dataTransfer.setData("text/plain", type);
             e.dataTransfer.effectAllowed = "copy";
@@ -162,6 +214,61 @@ export class UIManager{
 
             this.onSelect(type); // notify game logic
         }*/
+    }
+    renderLevelPreview(enemyWave, system, currentLevel){
+        this.upcomingEnemiesEl = document.getElementById("upcomingEnemies");
+        this.systemProperties = document.getElementById("systemProperties");
+        this.upcomingEnemiesEl.innerHTML = '';
+        this.systemProperties.innerHTML = '';
+        this.levelNum = document.getElementById('levelNum');
+        levelNum.textContent = "";
+        levelNum.textContent = `Level ${currentLevel}`;
+        let enemyInfo = document.createElement('div');
+        enemyInfo.className = "enemyInfo";
+        //enemyInfo.dataset = "text";
+        //this.cpu, this.memory, this.database, this.network, this.appHealth, this.errorRate
+        enemyInfo.innerHTML = `
+            
+            <div style = "display: flex; flex-direction: column;">
+                <div id="enemyImg" 
+                    style = "
+                        display: flex; 
+                        flex-direction: row;
+
+                        "></div>
+                <span id="enemyType">Enemies: </span>
+                <span id="enemyCount">Count: </span>
+            </div>
+        `;
+        this.upcomingEnemiesEl.appendChild(enemyInfo);
+        for(const enemy of enemyWave){
+            let enemyType = document.getElementById('enemyType');
+            let enemyCount = document.getElementById('enemyCount');
+            let enemyImg = document.getElementById('enemyImg');
+            enemyType.textContent += enemy.type + " ";
+            enemyCount.textContent +=  enemy.count +", ";
+            let image = document.createElement('div')
+            image.innerHTML = `<img src="images/Enemies/${enemy.type}.png" alt="${enemy.type}">`
+            enemyImg.appendChild(image);
+        }
+        
+
+
+        let systemInfo = document.createElement('div');
+        systemInfo.className = "systemInfo";
+        //systemInfo.dataset = "text";
+        //this.cpu, this.memory, this.database, this.network, this.appHealth, this.errorRate
+        systemInfo.innerHTML = `
+            <img src="images/castle.png" alt="SystemInfo">
+            <div style = "display: flex; flex-direction: column;">
+                <span>CPU:  ${system[0]}</span>
+                <span>Memory: ${system[1]}</span>
+                <span>DataBase Load: ${system[2]}</span>
+                <span>Network: ${system[3]}</span>
+                <span>Application Health: ${system[4]}</span>
+            </div>
+        `;
+        this.systemProperties.appendChild(systemInfo);
     }
     
 }
